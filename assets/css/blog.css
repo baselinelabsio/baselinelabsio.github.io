@@ -633,6 +633,12 @@
   line-height: 1.5;
   margin: 0 0 1.4rem;
 }
+.blog-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+}
 
 /* ===================================================================
    MOBILE — stack sidebar above content, tighten hero
@@ -661,6 +667,7 @@
   .blog-content h2 { margin-top: 2rem; }
   .blog-cta-inline { padding: 1.25rem 1.1rem 1.4rem; }
   .blog-cta-closing { padding: 1.5rem 1.1rem 1.75rem; }
+  .blog-cta-actions .btn { flex: 1 1 100%; }
   .blog-hero { padding-block: 1.5rem 0; }
   .blog-hero h1 { max-width: none; }
   .blog-meta { gap: 1rem; margin-bottom: 1.75rem; }

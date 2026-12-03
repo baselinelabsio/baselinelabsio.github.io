@@ -2456,6 +2456,8 @@ body[data-brand="ielts"] .cta-block::before {
   flex-wrap: wrap;
 }
 .hero-centered .hero-actions .btn { white-space: nowrap; padding: .9rem 1.2rem; font-size: .92rem; }
+/* Outline button beside a button with an icon chip: match its height */
+.hero-centered .hero-actions .btn--ghost { align-self: stretch; }
 .hero-centered .app-note { justify-content: center; }
 
 .hero-chip-row {

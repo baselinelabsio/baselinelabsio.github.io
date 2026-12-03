@@ -45,6 +45,8 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      { "@type": "Question", "name": "Can I use IELTS Maestro on my computer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. IELTS Maestro also runs in your browser at app.ielts.prepmaestro.com. Sign in with your IELTS Maestro account to take tests and see your band scores on a computer." } },
       { "@type": "Question", "name": "How accurate is the AI scoring in IELTS Maestro?",
         "acceptedAnswer": { "@type": "Answer", "text": "IELTS Maestro's AI engine is calibrated against thousands of officially graded IELTS Writing and Speaking samples. It evaluates responses across Task Achievement, Coherence & Cohesion, Lexical Resource, and Grammatical Range & Accuracy to provide band scores within a 0.5 margin of official examiners." } },
       { "@type": "Question", "name": "Can I use IELTS Maestro for both Academic and General Training?",
@@ -183,6 +185,26 @@
     @media (max-width:520px){.pp-switch .pp-seg{width:100%}}
     @media (max-width:520px){.pp-seg button{flex:1}}
 
+    /* Hero: web app on a laptop with the Android app in front */
+    .hero-actions{gap:.75rem;flex-wrap:wrap}
+    .btn-web{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,65,93,.06);display:inline-flex;align-items:center;gap:.5rem}
+    .btn-web svg{width:20px;height:20px}
+    .btn-web:hover{border-color:var(--primary);color:var(--primary)}
+    .app-hero-media{min-width:0}
+    .duo-stage{position:relative;padding:0 7% 4% 0;max-width:720px;margin-left:auto}
+    @media (min-width:981px){.app-hero{gap:clamp(2rem,3.5vw,3rem)}.duo-stage{max-width:none;margin:0}}
+    .lt{position:relative;padding:0 6%}
+    .lt-lid{position:relative;background:#0B0C0E;border-radius:16px 16px 0 0;padding:2.4% 2.4% 1.6%;border:1px solid #2E3034;border-bottom:0}
+    .lt-lid img{display:block;width:100%;height:auto;border-radius:2px}
+    .lt-cam{position:absolute;left:50%;top:.8%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#2A2D31}
+    .lt-base{position:relative;margin:0 -6%;height:0;padding-bottom:3%;background:linear-gradient(#EEF0F2 0,#D3D7DB 35%,#A9AFB5 100%);border-radius:2px 2px 18px 18px / 2px 2px 60% 60%;box-shadow:0 30px 40px -24px rgba(16,65,93,.45)}
+    .lt-base span{position:absolute;left:43%;right:43%;top:0;height:45%;background:linear-gradient(#B9BEC3,#CDD1D5);border-radius:0 0 10px 10px}
+    .duo-phone{position:absolute;right:0;bottom:0;width:22%;z-index:2}
+    .duo-phone .phone{--bezel:7px;--frame-radius:28px;max-width:none}
+    .duo-phone .phone::after{height:34px}
+    @media (max-width:980px){.duo-stage{margin:2rem auto 0}}
+    @media (max-width:560px){.duo-phone .phone{--bezel:4px;--frame-radius:16px}.duo-phone .phone::after{display:none}}
+
     /* Mobile-only sticky download bar; appears once the hero CTA scrolls away */
     .mobile-cta { display: none; }
     @media (max-width: 640px) {
@@ -195,6 +217,7 @@
       }
       .mobile-cta.is-visible { transform: none; visibility: visible; }
       .mobile-cta .btn { width: 100%; justify-content: center; }
+      .mobile-cta .mcta-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
       .mobile-cta p { display: flex; align-items: center; justify-content: center; gap: .35rem; margin-top: .4rem; font-size: .8rem; font-weight: 500; color: var(--muted); }
       .mobile-cta p svg { color: var(--primary); }
       body.has-mobile-cta .site-footer { padding-bottom: 6.5rem; }
@@ -245,7 +268,7 @@
               <span class="app-lockup-tag">Prep Like a Pro</span>
             </div>
           </div>
-          <h1>Complete AI IELTS Band Score Coach <span class="underline-accent">in Your Pocket</span>.</h1>
+          <h1>Complete AI IELTS Band Score Coach <span class="underline-accent">on Phone and Web</span>.</h1>
           <p class="lead">Prepare for both IELTS Academic and IELTS General Training with real-time AI scoring engineered around official IELTS assessment criteria.</p>
 
           <div class="hero-actions" id="hero-cta">
@@ -253,8 +276,9 @@
               <span class="bp-chip" aria-hidden="true">
                 <img src="../../assets/brand/google.png" alt="" width="20" height="22">
               </span>
-              Download IELTS Maestro
+              Get it on Android
             </a>
+            <a class="btn btn--lg btn-web" href="https://app.ielts.prepmaestro.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>Use it on the web</a>
           </div>
           <p class="app-note hero-assure">
             <span class="hero-assure-lead">
@@ -274,12 +298,12 @@
         </div>
 
         <div class="app-hero-media">
-          <div class="phone-stage">
-            <div class="phone">
-              <div class="phone-screen">
-                <img src="app_screenshots_v2/band-analysis.jpg" alt="IELTS Maestro full test analysis showing an AI-scored overall band of 7.0 across all four skills" width="1080" height="2400">
-              </div>
+          <div class="duo-stage">
+            <div class="lt">
+              <div class="lt-lid"><span class="lt-cam"></span><img src="web_screenshots/dashboard.webp" alt="IELTS Maestro web app on a laptop: band scores, progress for each skill, credits and recent evaluations" width="2000" height="1183" fetchpriority="high"></div>
+              <div class="lt-base"><span></span></div>
             </div>
+            <div class="duo-phone"><div class="phone"><div class="phone-screen"><img src="app_screenshots_v2/band-analysis.jpg" alt="IELTS Maestro on Android: full test analysis with an overall band of 7.0" width="1080" height="2400"></div></div></div>
           </div>
         </div>
       </div>
@@ -598,7 +622,7 @@
             <p class="pc-price">$0<small>forever</small></p>
             <ul class="pc-list">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>100 credits</b> every month</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>About 1 full mock test</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Enough for 1 full mock test</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ready as soon as you install</span></li>
             </ul>
             <a class="btn pc-free-btn" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener">Get started free</a>
@@ -609,7 +633,7 @@
             <p class="pc-price">$3.99<small>/week</small></p>
             <ul class="pc-list">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>250 credits</b> every week</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>About 3 full mock tests</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Enough for 3 full mock tests</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free for 7 days, then $3.99/week</span></li>
             </ul>
             <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener">Try free for 7 days</a>
@@ -620,7 +644,7 @@
             <p class="pc-price">$6.99<small>/week</small></p>
             <ul class="pc-list">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>500 credits</b> every week</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>About 6 full mock tests</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Enough for 6 full mock tests</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free for 7 days, then $6.99/week</span></li>
             </ul>
             <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener">Try free for 7 days</a>
@@ -631,7 +655,7 @@
             <p class="pc-price">$9.99<small>/month</small></p>
             <ul class="pc-list">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>800 credits</b> every month</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>About 10 full mock tests</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Enough for 10 full mock tests</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free for 7 days, then $9.99/month</span></li>
             </ul>
             <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener">Try free for 7 days</a>
@@ -642,13 +666,13 @@
             <p class="pc-price">$16.99<small>/month</small></p>
             <ul class="pc-list">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>1,600 credits</b> every month</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>About 20 full mock tests</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Enough for 20 full mock tests</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free for 7 days, then $16.99/month</span></li>
             </ul>
             <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener">Try free for 7 days</a>
           </article>
         </div>
-        <p class="pp-terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg> Paid plans need a card to start the free trial. Cancel any time in the first 7 days.</p>
+        <p class="pp-terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg> Paid plans need a credit card to start the free trial. Cancel any time in the first 7 days.</p>
       </div>
       <p class="pp-note">A full mock test uses 80 credits. Prices in USD; Google Play shows your local currency.</p>
     </div>
@@ -675,6 +699,15 @@
         </aside>
 
         <div class="faq">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              Can I use IELTS Maestro on my computer?
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              Yes. IELTS Maestro also runs in your browser at <a href="https://app.ielts.prepmaestro.com/" target="_blank" rel="noopener">app.ielts.prepmaestro.com</a>. Sign in with your IELTS Maestro account to take tests and see your band scores on a computer.
+            </div>
+          </div>
           <div class="faq-item">
             <button class="faq-q" type="button" aria-expanded="false">
               How accurate is the AI scoring in IELTS Maestro?
@@ -733,6 +766,7 @@
         <h5>App</h5>
         <ul>
           <li><a href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener">Get on Google Play</a></li>
+          <li><a href="https://app.ielts.prepmaestro.com/" target="_blank" rel="noopener">Open the web app</a></li>
           <li><a href="#modules">Modules</a></li>
           <li><a href="#credits">Credits &amp; trial</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -757,7 +791,10 @@
 
 <!-- Mobile sticky download bar (shown ≤640px after the hero CTA scrolls away) -->
 <div class="mobile-cta" id="mobile-cta" aria-hidden="true">
-  <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener" tabindex="-1">Download IELTS Maestro</a>
+  <div class="mcta-row">
+    <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener" tabindex="-1">Get the app</a>
+    <a class="btn btn-web" href="https://app.ielts.prepmaestro.com/" target="_blank" rel="noopener" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>Web app</a>
+  </div>
   <p>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
     No credit card required
@@ -768,13 +805,13 @@
     var bar = document.getElementById("mobile-cta");
     var cta = document.getElementById("hero-cta");
     if (!bar || !cta || !("IntersectionObserver" in window)) return;
-    var link = bar.querySelector("a");
+    var links = bar.querySelectorAll("a");
     document.body.classList.add("has-mobile-cta");
     new IntersectionObserver(function (entries) {
       var show = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
       bar.classList.toggle("is-visible", show);
       bar.setAttribute("aria-hidden", show ? "false" : "true");
-      link.tabIndex = show ? 0 : -1;
+      links.forEach(function (a) { a.tabIndex = show ? 0 : -1; });
     }).observe(cta);
   })();
 </script>
