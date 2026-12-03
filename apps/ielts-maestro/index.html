@@ -140,23 +140,44 @@
     .hero-assure svg { color: var(--primary); }
     .hero-assure .hero-assure-lead { color: var(--ink); font-weight: 600; }
 
-    /* Credits card: reassurance strip docked along the bottom edge */
-    #credits .trial { --trial-pad: clamp(2rem, 5vw, 3.6rem); padding: var(--trial-pad) var(--trial-pad) 0; row-gap: 2.4rem; }
-    .trial-foot {
-      grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr);
-      margin: 0 calc(-1 * var(--trial-pad)); padding: 0; list-style: none;
-      border-top: 1px solid rgba(255,255,255,.12); background: rgba(0,0,0,.14);
-    }
-    .trial-foot li { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 1.15rem 1rem; color: rgba(255,255,255,.8); font-size: .95rem; }
-    .trial-foot li + li { border-left: 1px solid rgba(255,255,255,.12); }
-    .trial-foot svg { width: 18px; height: 18px; flex: none; color: #FF8A9B; }
-    .trial-foot .trial-foot-lead { color: #fff; font-weight: 600; }
-    @media (max-width: 720px) {
-      .trial-foot { grid-template-columns: 1fr; }
-      .trial-foot li { justify-content: flex-start; padding: .95rem var(--trial-pad); }
-      .trial-foot li + li { border-left: 0; border-top: 1px solid rgba(255,255,255,.1); }
-    }
-    @media (max-width: 460px) { #credits .trial { --trial-pad: 1.25rem; padding-top: 1.4rem; } }
+    /* Credits: pricing panel (Free + Pro/Max with a Weekly/Monthly switch) */
+    #credits .section-head h2, #credits .section-head p { text-wrap: balance; }
+    #credits .section-head p { max-width: 36rem; margin-inline: auto; }
+    .plans-panel { margin-top: 2.5rem; padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: var(--r-lg); background: var(--ink); color: #fff; }
+    .plans-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .plans-top h3 { margin: 0; font-family: var(--font-display); font-size: 1.35rem; color: #fff; }
+    .plans-top p { margin: .25rem 0 0; color: rgba(255,255,255,.7); font-size: .92rem; }
+    .plan-seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+    .plan-seg button { border: 0; background: none; font: inherit; font-weight: 600; font-size: .92rem; color: rgba(255,255,255,.75); padding: .55rem 1.3rem; border-radius: 999px; cursor: pointer; }
+    .plan-seg button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+    .plan-seg button:focus-visible { outline: 2px solid #FF8A9B; outline-offset: 2px; }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.75rem; }
+    .plan-card { display: flex; flex-direction: column; padding: 1.5rem; border-radius: var(--r); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+    .plan-card[hidden] { display: none; }
+    .plan-card--best { background: #fff; color: var(--ink); border-color: #fff; }
+    .plan-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 1.9rem; }
+    .plan-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.1rem; color: inherit; }
+    .plan-pill { display: inline-flex; align-items: center; white-space: nowrap; padding: .3rem .7rem; border-radius: 999px; font-weight: 600; font-size: .8rem; line-height: 1.2; }
+    .plan-pill--free { background: rgba(156,195,217,.18); color: #CDE3EF; }
+    .plan-pill--trial { background: rgba(255,138,155,.16); color: #FF8A9B; }
+    .plan-pill--best { background: var(--crimson); color: #fff; }
+    .plan-price { margin: .9rem 0 0; font-family: var(--font-display); font-weight: 800; font-size: 2.3rem; line-height: 1; letter-spacing: -.02em; color: inherit; white-space: nowrap; }
+    .plan-price small { font-family: var(--font-body); font-weight: 500; font-size: .8rem; letter-spacing: 0; margin-left: .15rem; color: rgba(255,255,255,.65); }
+    .plan-card--best .plan-price small { color: var(--muted); }
+    .plan-list { list-style: none; padding: 0; margin: 1.2rem 0 1.4rem; display: grid; gap: .55rem; font-size: .92rem; color: rgba(255,255,255,.78); }
+    .plan-card--best .plan-list { color: var(--muted); }
+    .plan-list li { display: flex; gap: .55rem; align-items: flex-start; }
+    .plan-list svg { width: 16px; height: 16px; flex: none; margin-top: .2rem; color: #FF8A9B; }
+    .plan-card--best .plan-list svg { color: var(--crimson); }
+    .plan-card--free .plan-list svg { color: #9CC3D9; }
+    .plan-list b { color: #fff; font-weight: 600; }
+    .plan-card--best .plan-list b { color: var(--ink); }
+    .plan-card .btn { margin-top: auto; justify-content: center; width: 100%; }
+    .plan-card--free .btn { background: rgba(255,255,255,.12); color: #fff; }
+    .plans-terms { display: flex; align-items: center; justify-content: center; gap: .45rem; flex-wrap: wrap; margin: 1.5rem 0 0; color: rgba(255,255,255,.7); font-size: .88rem; text-align: center; }
+    .plans-terms svg { width: 16px; height: 16px; flex: none; color: #FF8A9B; }
+    .plans-note { text-align: center; color: var(--faint); font-size: .8rem; margin-top: 1rem; }
+    @media (max-width: 900px) { .plan-grid { grid-template-columns: 1fr; } }
 
     /* Mobile-only sticky download bar; appears once the hero CTA scrolls away */
     .mobile-cta { display: none; }
@@ -238,11 +259,11 @@
             </span>
             <span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              250 free credits
+              100 credits/month
             </span>
             <span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              7-day free trial
+              Free forever
             </span>
           </p>
 
@@ -554,61 +575,97 @@
     </div>
   </section>
 
-  <!-- Credits / free trial -->
+  <!-- Credits / plans -->
   <section class="section" id="credits">
     <div class="shell">
-      <div class="trial reveal">
-        <div>
-          <span class="eyebrow eyebrow--dark">Free trial</span>
-          <h2>7 days free, 250 credits to try everything.</h2>
-          <p>Start your 7-day free trial with 250 credits across Listening, Reading, Writing and Speaking. No credit card is needed to start. Cancel any time during the 7 days to stay on the Free plan with 100 credits every month.</p>
-          <div class="hero-actions" style="justify-content:flex-start">
-            <a class="btn-play btn-play--light" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener" aria-label="Get IELTS Maestro: Prep Like a Pro on Google Play">
-              <img class="bp-icon" src="../../images/google-play.png" alt="" aria-hidden="true" width="24" height="24">
-              <span class="bp-lines"><span class="bp-small">Get it on</span><span class="bp-big">Google Play</span></span>
-            </a>
-          </div>
-        </div>
-
-        <div>
-          <p style="margin-bottom:1rem;color:rgba(255,255,255,.8);font-size:.95rem">That's enough for roughly any one of these:</p>
-          <div class="credit-grid">
-            <div class="credit-tile">
-              <div class="big">25 <span class="unit">tests</span></div>
-              <div class="cap">Listening or Reading</div>
-            </div>
-            <div class="credit-tile">
-              <div class="big">12 <span class="unit">tests</span></div>
-              <div class="cap">Writing</div>
-            </div>
-            <div class="credit-tile">
-              <div class="big">6 <span class="unit">tests</span></div>
-              <div class="cap">Speaking</div>
-            </div>
-            <div class="credit-tile">
-              <div class="big">3 <span class="unit">tests</span></div>
-              <div class="cap">Full mock tests</div>
-            </div>
-          </div>
-        </div>
-
-        <ul class="trial-foot">
-          <li class="trial-foot-lead">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M3 3l18 18" stroke-width="2.4"/></svg>
-            No credit card required
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Cancel any time in 7 days
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
-            250 free credits
-          </li>
-        </ul>
+      <div class="section-head section-head--center reveal">
+        <h2>Start free. Pick a plan when you need more.</h2>
+        <p>Every paid plan starts with 7 days free. Cancel any time in those 7 days and you won't be charged.</p>
       </div>
+
+      <div class="plans-panel reveal">
+        <div class="plans-top">
+          <div>
+            <h3>Choose how you practise</h3>
+            <p>Free forever, or more credits with a paid plan.</p>
+          </div>
+          <div class="plan-seg" role="group" aria-label="Billing period">
+            <button type="button" data-period="week" aria-pressed="false">Weekly</button>
+            <button type="button" data-period="month" aria-pressed="true">Monthly</button>
+          </div>
+        </div>
+
+        <div class="plan-grid">
+          <article class="plan-card plan-card--free">
+            <div class="plan-head"><h3>Free</h3><span class="plan-pill plan-pill--free">No credit card</span></div>
+            <p class="plan-price">$0</p>
+            <ul class="plan-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>100 credits</b> every month</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>About 1 full mock</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Yours as soon as you download</span></li>
+            </ul>
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener">Download free</a>
+          </article>
+          <article class="plan-card" data-period="week" hidden>
+            <div class="plan-head"><h3>Pro</h3><span class="plan-pill plan-pill--trial">7 days free</span></div>
+            <p class="plan-price">$3.99<small>/week</small></p>
+            <ul class="plan-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>250 credits</b> every week</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>About 3 full mocks</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>7 days free, then $3.99/week</span></li>
+            </ul>
+            <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener">Start free trial</a>
+          </article>
+          <article class="plan-card" data-period="week" hidden>
+            <div class="plan-head"><h3>Max</h3><span class="plan-pill plan-pill--trial">7 days free</span></div>
+            <p class="plan-price">$6.99<small>/week</small></p>
+            <ul class="plan-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>500 credits</b> every week</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>About 6 full mocks</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>7 days free, then $6.99/week</span></li>
+            </ul>
+            <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener">Start free trial</a>
+          </article>
+          <article class="plan-card" data-period="month">
+            <div class="plan-head"><h3>Pro</h3><span class="plan-pill plan-pill--trial">7 days free</span></div>
+            <p class="plan-price">$9.99<small>/month</small></p>
+            <ul class="plan-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>800 credits</b> every month</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>About 10 full mocks</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>7 days free, then $9.99/month</span></li>
+            </ul>
+            <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener">Start free trial</a>
+          </article>
+          <article class="plan-card plan-card--best" data-period="month">
+            <div class="plan-head"><h3>Max</h3><span class="plan-pill plan-pill--best">Best value</span></div>
+            <p class="plan-price">$16.99<small>/month</small></p>
+            <ul class="plan-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>1,600 credits</b> every month</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>About 20 full mocks</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>7 days free, then $16.99/month</span></li>
+            </ul>
+            <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.baselinelabs.ieltify" target="_blank" rel="noopener">Start free trial</a>
+          </article>
+        </div>
+
+        <p class="plans-terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg> Paid plans need a card to start the 7-day free trial. Cancel any time.</p>
+      </div>
+      <p class="plans-note">Prices in USD. Google Play shows the price in your local currency.</p>
     </div>
   </section>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll(".plan-seg button");
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          document.querySelectorAll(".plan-card[data-period]").forEach(function (c) {
+            c.hidden = c.getAttribute("data-period") !== b.getAttribute("data-period");
+          });
+        });
+      });
+    })();
+  </script>
 
   <!-- FAQ (new, per docs) -->
   <section class="section" id="faq" style="background:var(--mist)">
