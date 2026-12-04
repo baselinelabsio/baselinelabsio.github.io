@@ -2456,8 +2456,17 @@ body[data-brand="ielts"] .cta-block::before {
   flex-wrap: wrap;
 }
 .hero-centered .hero-actions .btn { white-space: nowrap; padding: .9rem 1.2rem; font-size: .92rem; }
-/* Outline button beside a button with an icon chip: match its height */
-.hero-centered .hero-actions .btn--ghost { align-self: stretch; }
+/* Web app button: white with a soft shadow (no border) beside the filled
+   Android button, with the same icon tile; fills navy on hover */
+.btn--web {
+  background: #fff;
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(16, 65, 93, .06), 0 4px 12px -8px rgba(16, 65, 93, .22);
+}
+.btn--web .bp-chip { background: color-mix(in srgb, var(--ink) 9%, #fff); color: var(--ink); box-shadow: none; }
+.btn--web:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn--web:hover .bp-chip { background: #fff; }
 .hero-centered .app-note { justify-content: center; }
 
 .hero-chip-row {
