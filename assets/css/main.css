@@ -218,7 +218,7 @@ p { margin: 0; }
 .showcase-lockup {
   display: flex;
   align-items: center;
-  gap: .95rem;
+  gap: .8rem;
   margin-bottom: 1rem;
 }
 .showcase-lockup .app-icon { margin: 0; }
@@ -365,6 +365,16 @@ p { margin: 0; }
 .nav-links a:hover { color: var(--ink); }
 
 .nav-cta { display: flex; align-items: center; gap: .75rem; }
+/* "Log in" text link beside the header button (IELTS Maestro web app) */
+.nav-login {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--ink);
+  white-space: nowrap;
+  padding: .4rem .35rem;
+}
+.nav-login:hover { color: var(--primary); }
 
 .nav-toggle {
   display: none;
@@ -1143,15 +1153,17 @@ p { margin: 0; }
 /* Left: static brand lockup, then one feature at a time */
 .showcase-left { display: flex; flex-direction: column; }
 
+/* App tile sized to the two text lines beside it (name + tagline) */
 .showcase-brand .app-icon {
   display: block;
-  width: clamp(62px, 7vh, 82px);
-  height: clamp(62px, 7vh, 82px);
-  border-radius: 22%;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
   background: #fff;
-  padding: 9px;
+  padding: 6px;
   object-fit: contain;
-  margin: 0 0 1.1rem;
+  margin: 0;
   border: 1px solid var(--line);
   box-shadow: 0 2px 6px rgba(16, 65, 93,.06);
 }
@@ -1520,6 +1532,9 @@ body[data-brand="ielts"] .hero > .shell { width: 100%; }
 
 @media (max-width: 760px) {
   .nav-links, .nav-cta .btn { display: none; }
+  /* Keep "Start free" on phones; "Log in" moves out of the bar */
+  .nav-cta .btn.nav-start { display: inline-flex; padding: .55rem 1rem; font-size: .88rem; white-space: nowrap; }
+  .nav-login { display: none; }
   .nav-toggle { display: inline-flex; }
 
   .nav-links.is-open {
