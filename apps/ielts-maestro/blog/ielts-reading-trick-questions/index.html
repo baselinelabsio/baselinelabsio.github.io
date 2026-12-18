@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/main.css?v=62">
-  <link rel="stylesheet" href="/assets/css/blog.css?v=25">
+  <link rel="stylesheet" href="/assets/css/blog.css?v=26">
 </head>
 <body data-brand="ielts">
 
@@ -60,6 +60,19 @@
 
     <section class="blog-body">
       <div class="blog-shell blog-shell--wide">
+      <div class="blog-toc-bar" data-toc-bar>
+        <div class="blog-toc-bar-progress" aria-hidden="true"><i></i></div>
+        <button class="blog-toc-bar-btn" type="button" aria-expanded="false" aria-controls="toc-bar-list">
+          <span class="blog-toc-bar-label">Table of Contents</span>
+          <span class="blog-toc-bar-current">Anatomy of an IELTS Trap</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ol class="blog-toc-bar-list" id="toc-bar-list" hidden>
+          <li><a href="#anatomy">Anatomy of an IELTS Trap</a></li>
+          <li><a href="#mitigation">Advanced Mitigation Techniques</a></li>
+          <li><a href="#trap">Don’t Fall In The Trap</a></li>
+        </ol>
+      </div>
       <div class="blog-layout">
         <aside class="blog-sidebar">
           <div class="blog-sidebar-author">
@@ -72,7 +85,7 @@
         <nav class="blog-sidebar-toc" aria-label="Table of Contents">
           <h4>Table of Contents</h4>
           <ol>
-            <li class="is-active"><a href="#anatomy">Anatomy of an IELTS Trap</a></li>
+            <li><a href="#anatomy">Anatomy of an IELTS Trap</a></li>
             <li><a href="#mitigation">Advanced Mitigation Techniques</a></li>
             <li><a href="#trap">Don’t Fall In The Trap</a></li>
           </ol>
@@ -132,6 +145,6 @@
     <div class="footer-bottom"><p>&copy; 2026 PrepMaestro. All rights reserved.</p><p><a href="mailto:team@prepmaestro.com">team@prepmaestro.com</a></p></div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=28" defer></script>
+<script src="/assets/js/main.js?v=32" defer></script>
 </body>
 </html>
