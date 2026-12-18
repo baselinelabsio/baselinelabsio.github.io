@@ -363,12 +363,12 @@
   gap: .9rem;
 }
 .blog-sidebar-share h4 {
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--faint);
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
   margin: 0;
   padding: 0;
   border: 0;
@@ -407,23 +407,41 @@
 /* Share row in sidebar */
 .blog-share-row {
   display: inline-flex;
-  gap: .5rem;
+  gap: .55rem;
 }
+/* Share buttons: ink icons on white; each turns its own brand colour on hover */
 .blog-share-btn {
-  width: 36px; height: 36px;
+  --brand: var(--ink);
+  width: 40px; height: 40px;
   border-radius: 50%;
   display: inline-grid; place-items: center;
-  background: var(--paper-raised);
-  border: 1px solid var(--line);
-  color: var(--muted);
+  background: #fff;
+  border: 1px solid #D6DFE8;
+  color: var(--ink);
   text-decoration: none;
-  transition: border-color .15s, color .15s;
+  box-shadow: 0 1px 2px rgba(16, 65, 93, .06), 0 2px 6px rgba(16, 65, 93, .06);
+  transition: color .15s, border-color .15s, box-shadow .15s, transform .15s;
 }
-.blog-share-btn:hover { border-color: var(--primary); color: var(--primary); }
-.blog-share-btn svg { width: 15px; height: 15px; }
+.blog-share-btn--x  { --brand: #0F1419; }
+.blog-share-btn--li { --brand: #0A66C2; }
+.blog-share-btn--wa { --brand: #128C4A; }
+.blog-share-btn--cp { --brand: var(--crimson); }
+.blog-share-btn:hover,
+.blog-share-btn:focus-visible {
+  color: var(--brand);
+  border-color: var(--brand);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+.blog-share-btn svg { width: 17px; height: 17px; }
+.blog-share-btn--x svg  { width: 16px; height: 16px; }
+.blog-share-btn--li svg { width: 16px; height: 16px; }
+.blog-share-check { display: none; }
+.blog-share-btn.is-copied > svg:first-child { display: none; }
+.blog-share-btn.is-copied .blog-share-check { display: block; }
 /* Copy link: a button, with a small "Link copied" note above it */
 button.blog-share-btn { position: relative; padding: 0; font: inherit; cursor: pointer; }
-.blog-share-btn.is-copied { border-color: #16A34A; color: #16A34A; }
+.blog-share-btn.is-copied { border-color: #16A34A; color: #15803D; background: #F0FDF4; transform: none; }
 .blog-share-tip {
   position: absolute; bottom: calc(100% + 8px); left: 50%;
   transform: translate(-50%, 4px);
