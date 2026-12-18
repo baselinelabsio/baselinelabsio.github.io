@@ -315,6 +315,22 @@ p { margin: 0; }
   padding-top: .55rem;
   padding-inline: clamp(.75rem, 3vw, 1.5rem);
 }
+/* Frosted band behind the floating pill, so content scrolling past the gaps is blurred */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -14px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(248, 250, 252, .6);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+  transition: opacity .28s ease;
+}
+.site-header.is-stuck::before { opacity: 1; }
 
 .nav {
   display: flex;
@@ -1530,6 +1546,27 @@ body[data-brand="ielts"] .hero > .shell { width: 100%; }
   .trial { grid-template-columns: 1fr; }
 }
 
+/* Pages with the long 7-link menu (IELTS Maestro, FAQ) don't fit below ~985px,
+   so they switch to the menu button earlier than other pages */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .site-header--long-nav .nav-links,
+  .site-header--long-nav .nav-cta .btn { display: none; }
+  .site-header--long-nav .nav-cta .btn.nav-start { display: inline-flex; white-space: nowrap; }
+  .site-header--long-nav .nav-toggle { display: inline-flex; }
+  .site-header--long-nav .nav-links.is-open {
+    display: flex;
+    position: absolute;
+    top: 74px; left: 0; right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 1.4rem var(--gutter) 1.8rem;
+    box-shadow: var(--shadow-md);
+  }
+}
+
 @media (max-width: 760px) {
   .nav-links, .nav-cta .btn { display: none; }
   /* Keep "Start free" on phones; "Log in" moves out of the bar */
@@ -2483,6 +2520,22 @@ body[data-brand="ielts"] .cta-block::before {
 .btn--web:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 .btn--web:hover .bp-chip { background: #fff; }
 .hero-centered .app-note { justify-content: center; }
+/* Android button: white with the Google Play mark, beside the filled web button */
+.btn--gplay {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(16, 65, 93, .06);
+}
+.btn--gplay:hover { border-color: var(--primary); color: var(--primary); }
+.btn--gplay img { width: 22px; height: 24px; object-fit: contain; flex: none; }
+@media (max-width: 640px) {
+  .hero-centered .hero-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 20rem; margin-inline: auto; }
+  .hero-centered .hero-actions .btn { justify-content: center; }
+}
 
 .hero-chip-row {
   display: flex;

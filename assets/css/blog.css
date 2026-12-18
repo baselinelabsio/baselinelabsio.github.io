@@ -269,6 +269,8 @@
 .blog-category-pill { max-width: 820px; margin-left: auto; margin-right: auto; }
 /* Unified IELTS Maestro crimson theme — all categories share the same ground */
 .blog-hero-image--ai,
+.blog-hero-image--photo img,
+.blog-card-thumb--photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .blog-hero-image--skill,
 .blog-hero-image--strategy,
 .blog-hero-image--uni {
@@ -419,6 +421,20 @@
 }
 .blog-share-btn:hover { border-color: var(--primary); color: var(--primary); }
 .blog-share-btn svg { width: 15px; height: 15px; }
+/* Copy link: a button, with a small "Link copied" note above it */
+button.blog-share-btn { position: relative; padding: 0; font: inherit; cursor: pointer; }
+.blog-share-btn.is-copied { border-color: #16A34A; color: #16A34A; }
+.blog-share-tip {
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translate(-50%, 4px);
+  padding: .3rem .55rem; border-radius: 6px;
+  background: var(--ink); color: #fff;
+  font-size: .75rem; font-weight: 600; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s, transform .15s;
+}
+.blog-share-tip:empty { display: none; }
+.blog-share-btn.is-copied .blog-share-tip { opacity: 1; transform: translate(-50%, 0); }
 
 /* --- Content column -------------------------------------------------- */
 .blog-content {
@@ -639,6 +655,16 @@
   justify-content: center;
   gap: .75rem;
 }
+.blog-cta-actions .btn-gplay {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid transparent;
+}
+.blog-cta-actions .btn-gplay:hover { background: #F1F5F9; color: var(--ink); }
+.blog-cta-actions .btn-gplay img { width: 22px; height: 24px; object-fit: contain; }
 
 /* ===================================================================
    MOBILE — stack sidebar above content, tighten hero
