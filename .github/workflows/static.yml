@@ -9,6 +9,11 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Republish on Tuesdays and Thursdays at 09:00 Pakistan time (04:00 UTC) so
+  # blog posts scheduled for that day go live. GitHub may start it a little late.
+  schedule:
+    - cron: "0 4 * * 2,4"
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -51,6 +56,10 @@ jobs:
             '};' \
             > apps/ielts-maestro/request-account-deletion/config.js
           echo "Wrote config.js from env"
+
+      # Leave out blog posts whose publish date (Pakistan time) has not arrived.
+      - name: Hold back scheduled blog posts
+        run: python3 .github/scripts/hold_scheduled_posts.py
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
